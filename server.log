@@ -1,0 +1,15 @@
+127.0.0.1 - - [21/Apr/2026 02:05:09] "HEAD /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:05:09] "HEAD /write.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:05:09] "HEAD /feedback.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:05:22] "HEAD /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:06:13] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:06:14] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:07:08] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:07:08] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:08:03] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:08:03] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:08:08] "GET /write.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:09:00] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:09:00] "GET /js/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:09:04] "GET /write.html HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 02:09:07] "GET /feedback.html HTTP/1.1" 200 -

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cendekia Aksara - Ulasan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap');
+
+        /* Konfigurasi Warna Custom */
+        :root {
+            --color-navy: #001f3f;
+            --color-mustard: #FFDB58;
+            --color-mustard-dark: #e1c12e;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--color-navy);
+            font-family: 'Lato', sans-serif;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-navy { color: var(--color-navy); }
+        .bg-navy { background-color: var(--color-navy); }
+
+        .text-mustard { color: #d4a000; }
+        .bg-mustard { background-color: var(--color-mustard); }
+        .bg-mustard-hover:hover { background-color: var(--color-mustard-dark); }
+        .border-mustard { border-color: var(--color-mustard); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #d4a000; border-radius: 4px; }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid var(--color-mustard-dark);
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="w-full py-6 px-4 border-b-2 border-mustard/30 sticky top-0 bg-white/95 backdrop-blur-sm z-50">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.location.href='index.html'">
+                <i data-lucide="feather" class="text-mustard w-8 h-8"></i>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-wide text-navy leading-none">Cendekia Aksara</h1>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Idea Generator</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-4xl mx-auto px-4 py-8 space-y-10">
+
+        <!-- Feedback Section -->
+        <section id="feedbackSection" class="pb-20 transition-all duration-500">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <i data-lucide="message-square" class="text-mustard"></i>
+                    Ulasan Cendekia Aksara
+                </h2>
+
+                <button onclick="window.downloadDocument()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-bold shadow-md transition-all flex items-center gap-2">
+                    <i data-lucide="download"></i>
+                    Unduh Dokumen (.doc)
+                </button>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-xl p-8 shadow-lg prose prose-navy max-w-none">
+                <div id="aiFeedbackContent" class="leading-relaxed"></div>
+            </div>
+
+            <button onclick="window.location.href='index.html'" class="mt-8 mx-auto block text-navy underline hover:text-mustard transition-colors">
+                Mulai Tantangan Baru
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Modal Popup -->
+    <div id="customModal" class="modal fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-navy/80 backdrop-blur-sm" onclick="window.closeModal()"></div>
+        <div class="modal-content bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden relative z-10">
+            <div class="bg-mustard p-4 flex justify-between items-center">
+                <h3 class="font-bold text-navy flex items-center gap-2">
+                    <i data-lucide="info" class="w-5 h-5"></i>
+                    <span id="modalTitle">Informasi</span>
+                </h3>
+                <button onclick="window.closeModal()" class="text-navy hover:bg-white/20 rounded-full p-1 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <p id="modalMessage" class="text-gray-700 leading-relaxed mb-6">Pesan modal disini...</p>
+                <div class="flex justify-end">
+                    <button onclick="window.closeModal()" class="bg-navy text-white px-6 py-2 rounded-lg font-bold hover:opacity-90 transition">
+                        Mengerti
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-6 text-sm text-gray-400 border-t border-gray-100 mt-auto">
+        &copy; Cendekia Aksara Idea Generator
+    </footer>
+
+    <!-- LOGIC SCRIPT TYPE MODULE UNTUK FIREBASE & APP -->
+    <script type="module">
+        import "./js/app.js";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const rawFeedback = sessionStorage.getItem('lastFeedbackMarkdown');
+            if (!rawFeedback) {
+                // Return home if no active session feedback found
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('aiFeedbackContent').innerHTML = marked.parse(rawFeedback);
+        });
+    </script>
+</body>
+</html>
